@@ -1,0 +1,4 @@
+{"ts":"2025-10-17T16:41:50.941Z","level":"warn","msg":"token_verify_failed","meta":{"ip":"::1","msg":"jwt malformed"}}
+{"ts":"2025-10-17T16:41:57.138Z","level":"warn","msg":"no_refresh_provided","meta":{"ip":"::1"}}
+{"ts":"2025-10-17T17:02:17.172Z","level":"warn","msg":"token_verify_failed","meta":{"ip":"::1","msg":"jwt malformed"}}
+{"ts":"2025-10-17T17:39:11.820Z","level":"warn","msg":"token_verify_failed","meta":{"ip":"::1","msg":"jwt signature is required"}}

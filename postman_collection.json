@@ -1,0 +1,126 @@
+{
+  "info": {
+    "name": "Hardened Server Full Flow",
+    "_postman_id": "b123c456-7890-1234-abcd-567890abcdef",
+    "description": "Full flow collection: login → use access token → refresh token → whoami → admin",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"alice\",\n  \"password\": \"alicepass\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:1235/login",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "1235",
+          "path": ["login"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const response = pm.response.json();",
+              "if (response.token) {",
+              "    pm.collectionVariables.set('accessToken', response.token);",
+              "}",
+              "const cookies = pm.cookies.get('refreshToken');",
+              "if (cookies) {",
+              "    pm.collectionVariables.set('refreshToken', cookies);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Admin (requires accessToken)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:1235/admin",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "1235",
+          "path": ["admin"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Refresh Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:1235/refresh",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "1235",
+          "path": ["refresh"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const response = pm.response.json();",
+              "if (response.token) {",
+              "    pm.collectionVariables.set('accessToken', response.token);",
+              "}",
+              "const cookies = pm.cookies.get('refreshToken');",
+              "if (cookies) {",
+              "    pm.collectionVariables.set('refreshToken', cookies);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Whoami",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:1235/whoami",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "1235",
+          "path": ["whoami"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" }
+  ]
+}

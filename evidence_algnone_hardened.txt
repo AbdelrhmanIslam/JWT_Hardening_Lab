@@ -1,0 +1,2 @@
+{"error":"Invalid token (signature/claims/expired)"}
+HTTP_STATUS:401
